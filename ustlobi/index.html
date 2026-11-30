@@ -13,11 +13,18 @@
   <link rel="stylesheet" href="/ui-kit/components.css">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/lobby.css">
+  <link rel="stylesheet" href="/assets/loading.css">
+  <noscript><style>.loading { display: none; }</style></noscript>
 </head>
 <body>
+  <div class="loading" role="status" aria-label="Yükleniyor">
+    <img src="/assets/loading.gif" alt="" width="512" height="512">
+    <p>Masalar hazırlanıyor</p>
+  </div>
+  <script src="/assets/loading.js"></script>
   <header class="lobbybar">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/ui-kit/logos/mark-small-on-dark.svg" alt="" width="34" height="34">Semaver Games</a>
+      <a class="brand" href="/"><img src="/assets/semaver-games.png" alt="Semaver Games" width="1008" height="356"></a>
       <form class="loginbar" aria-label="Giriş">
         <div class="loginbar__fields">
           <label class="sr-only" for="bar-email">E-posta</label>

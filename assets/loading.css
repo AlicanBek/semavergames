@@ -1,0 +1,6 @@
+/* The loading screen: the running flame on the felt, over the page for three seconds (loading.js lifts it). */
+.loading { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); background: var(--bg-table); background-image: radial-gradient(900px 600px at 50% 40%, #25573b, rgba(23, 48, 31, 0) 70%); color: var(--text-on-dark-muted); transition: opacity 300ms ease; }
+.loading img { width: min(240px, 56vw); height: auto; }
+.loading p { margin: 0; font: 700 14px/18px var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; }
+.loading.is-leaving { opacity: 0; pointer-events: none; }
+html.is-loading, html.is-loading body { overflow: hidden; }
