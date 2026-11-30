@@ -14,8 +14,15 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/lobby.css">
   <link rel="stylesheet" href="/assets/gamelobby.css">
+  <link rel="stylesheet" href="/assets/loading.css">
+  <noscript><style>.loading { display: none; }</style></noscript>
 </head>
 <body class="gamelobby">
+  <div class="loading" role="status" aria-label="Yükleniyor">
+    <img src="/assets/loading.gif" alt="" width="512" height="512">
+    <p>Masalar hazırlanıyor</p>
+  </div>
+  <script src="/assets/loading.js"></script>
   <header class="gamebar">
     <div class="wrap">
       <a class="sg-btn sg-btn--ghost sg-btn--sm" href="/ustlobi/">Oyunlar</a>
