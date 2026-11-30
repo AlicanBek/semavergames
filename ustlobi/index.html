@@ -18,11 +18,22 @@
   <header class="lobbybar">
     <div class="wrap">
       <a class="brand" href="/"><img src="/ui-kit/logos/mark-small-on-dark.svg" alt="" width="34" height="34">Semaver Games</a>
-      <div class="lobbybar__actions">
-        <button class="sg-btn sg-btn--ghost sg-btn--sm" type="button">Mağaza</button>
-        <button class="sg-btn sg-btn--ghost sg-btn--sm" type="button">Arkadaşlar</button>
-        <button class="sg-btn sg-btn--secondary sg-btn--sm" type="button">Giriş Yap</button>
-      </div>
+      <form class="loginbar" aria-label="Giriş">
+        <div class="loginbar__fields">
+          <label class="sr-only" for="bar-email">E-posta</label>
+          <input class="field field--sm" id="bar-email" type="email" placeholder="E-posta" autocomplete="email">
+          <label class="sr-only" for="bar-pass">Şifre</label>
+          <input class="field field--sm" id="bar-pass" type="password" placeholder="Şifre" autocomplete="current-password">
+          <button class="sg-btn sg-btn--sm" type="submit">Giriş Yap</button>
+        </div>
+        <span class="loginbar__or caption">ya da</span>
+        <div class="loginbar__providers">
+          <button class="provider provider--icon" type="button" aria-label="Google ile giriş yap"><span class="provider__mark provider__mark--google" aria-hidden="true"></span></button>
+          <button class="provider provider--icon" type="button" aria-label="Apple ile giriş yap"><span class="provider__mark provider__mark--apple" aria-hidden="true"></span></button>
+          <button class="provider provider--icon" type="button" aria-label="Facebook ile giriş yap"><span class="provider__mark provider__mark--facebook" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <button class="sg-btn sg-btn--sm loginbar__open" type="button" data-open-login>Giriş Yap</button>
     </div>
   </header>
 
@@ -66,6 +77,54 @@
     </div>
   </footer>
 
+
+  <div class="sg-scrim loginscrim" id="login" hidden>
+    <div class="sg-modal loginmodal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="sg-modal__close" type="button" aria-label="Kapat" data-close-login>×</button>
+      <h2 class="sg-modal__title" id="login-title">Masaya hoş geldin</h2>
+      <div class="sg-rule" aria-hidden="true"><span></span></div>
+      <div class="loginmodal__cols">
+        <div class="loginmodal__col">
+          <h3 class="heading">Tek tıkla devam et</h3>
+          <p class="caption loginmodal__hint">Çipin, seviyen ve arkadaşların her cihazda seninle gelir</p>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--google" aria-hidden="true"></span>Google ile devam et</button>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--apple" aria-hidden="true"></span>Apple ile devam et</button>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--facebook" aria-hidden="true"></span>Facebook ile devam et</button>
+        </div>
+        <form class="loginmodal__col">
+          <h3 class="heading">E-posta ile giriş</h3>
+          <label class="sr-only" for="m-email">E-posta</label>
+          <input class="field" id="m-email" type="email" placeholder="E-posta" autocomplete="email">
+          <label class="sr-only" for="m-pass">Şifre</label>
+          <input class="field" id="m-pass" type="password" placeholder="Şifre" autocomplete="current-password">
+          <button class="sg-btn sg-btn--block" type="submit">Giriş Yap</button>
+          <p class="caption loginmodal__links"><a href="#" data-inert>Şifremi unuttum</a><a href="#" data-inert>Hesap oluştur</a></p>
+        </form>
+      </div>
+      <div class="loginmodal__guest">
+        <button class="sg-btn sg-btn--secondary" type="button" data-close-login>Misafir Olarak Oyna</button>
+        <p class="caption loginmodal__hint">Üye olmadan başla, ilerlemeni sonra kaydet</p>
+      </div>
+      <p class="caption loginmodal__legal">Devam ederek <a href="#" data-inert>Kullanım Koşulları</a> ve <a href="#" data-inert>Gizlilik Politikası</a>'nı kabul edersin</p>
+    </div>
+  </div>
+
   <script src="/ui-kit/components.js"></script>
+  <script>
+    (function () {
+      var scrim = document.getElementById('login');
+      function open() { scrim.hidden = false; document.body.classList.add('is-locked'); if (window.Semaver && Semaver.init) Semaver.init(); scrim.querySelector('.sg-modal__close').focus(); }
+      function close() { scrim.hidden = true; document.body.classList.remove('is-locked'); }
+      document.querySelectorAll('[data-open-login]').forEach(function (b) { b.addEventListener('click', open); });
+      document.querySelectorAll('[data-close-login]').forEach(function (b) { b.addEventListener('click', close); });
+      scrim.addEventListener('click', function (e) { if (e.target === scrim) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !scrim.hidden) close(); });
+      // Not connected yet: signing in does nothing.
+      document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+      document.querySelectorAll('[data-inert]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+      // Nobody is signed in on this page yet, so the welcome window opens every time.
+      open();
+    })();
+  </script>
 </body>
 </html>
