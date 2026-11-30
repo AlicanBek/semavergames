@@ -1,0 +1,49 @@
+/* A game's own lobby (the lower lobby) on a desktop. Built on the Dem UI kit, site.css and lobby.css.
+   Three columns: shortcuts, the way into a table, friends. One column on a phone. */
+
+body.gamelobby { min-height: 100vh; background: var(--bg-table-deep) url(/assets/yanik/cuha.jpg) center top / cover fixed; }
+
+.gamebar { padding-block: var(--space-3); background: rgba(10, 47, 28, 0.72); border-bottom: 2px solid var(--trim-gold); }
+.gamebar .wrap { max-width: 1240px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.gamebar .sg-topbar { width: auto; flex: 0 1 auto; }
+.gamebar__tabs { display: flex; gap: var(--space-2); margin-inline: auto; }
+.gamebar__tab { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); background: transparent; color: var(--text-on-dark-muted); border: 2px solid transparent; border-radius: var(--radius-md); font: 700 14px/18px var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
+.gamebar__tab img { width: 28px; height: 28px; }
+.gamebar__tab[aria-current="page"] { color: var(--trim-gold-light); border-color: var(--trim-gold); background: var(--surface-night); }
+.gamebar__tab:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.gamebar__pills { display: flex; align-items: center; gap: var(--space-2); }
+
+.gamelobby main { padding-block: var(--space-4) var(--space-6); }
+.gamelobby main .wrap, .gamelobby footer .wrap { max-width: 1240px; }
+.gamelobby__cols { display: grid; gap: var(--space-6); align-items: start; }
+.gamelobby__side { display: grid; gap: var(--space-4); align-content: start; }
+.gamelobby__side .sg-panel { max-width: none; }
+
+/* shortcuts: the round pictures of the phone lobby, each with its name beside it */
+.shortcut { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-2); background: transparent; border: 0; border-radius: var(--radius-md); color: var(--text-on-panel); text-align: left; cursor: pointer; }
+.shortcut:hover { background: var(--surface-panel-inset); }
+.shortcut:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.shortcut img { flex: none; width: 48px; height: 48px; }
+.shortcut__text { flex: 1 1 auto; min-width: 0; }
+.shortcut .sg-badge { position: static; flex: none; }
+
+/* the middle: logo, the games on a shelf, the play banner, a table of your own */
+.gamelobby__stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.gamelobby__logo { width: min(240px, 60%); }
+.shelf { display: flex; justify-content: center; gap: var(--space-3); width: 100%; }
+.shelf__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); flex: 1 1 0; max-width: 190px; min-height: 132px; padding: var(--space-3); background: var(--bg-table-deep); color: var(--text-on-dark); border: 2px solid var(--trim-gold); border-radius: var(--radius-md); font: 700 14px/18px var(--font-sans); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
+.shelf__item img { width: 96px; height: 64px; object-fit: contain; }
+.shelf__item[aria-pressed="true"] { background: var(--surface-panel); color: var(--text-heading); transform: translateY(-8px); box-shadow: var(--shadow-card); }
+.shelf__item--locked { color: var(--text-on-dark-muted); }
+.shelf__item--locked img { filter: grayscale(1); opacity: 0.6; }
+.shelf__item:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.gamelobby__stage .sg-play { max-width: 620px; }
+.gamelobby__stage .sg-play__label { font-size: 40px; }
+.gamelobby__own { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+.friendrow { display: flex; align-items: center; gap: var(--space-3); }
+.friendrow .sg-avatar { width: 36px; height: 36px; font-size: 14px; }
+
+@media (min-width: 1040px) {
+  .gamelobby__cols { grid-template-columns: 280px minmax(0, 1fr) 280px; }
+}
