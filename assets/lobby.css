@@ -18,8 +18,8 @@
 
 /* one game in the picker: its logo leads, one line, one way in */
 .gametile { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-6) var(--space-4) var(--space-4); background: var(--surface-panel); color: var(--text-on-panel); border: 2px solid var(--trim-gold); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); text-align: center; }
-.gametile__logo { width: min(260px, 100%); height: 96px; object-fit: contain; }
-.gametile__name { display: flex; align-items: center; justify-content: center; height: 96px; margin: 0; text-transform: uppercase; color: var(--text-heading); }
+.gametile__logo { width: min(260px, 100%); height: 180px; object-fit: contain; }
+.gametile__name { display: flex; align-items: center; justify-content: center; height: 180px; margin: 0; text-transform: uppercase; color: var(--text-heading); }
 .gametile__sub { margin: 0; min-height: 44px; color: var(--text-on-panel); }
 .gametile .sg-btn { width: 100%; margin-top: auto; }
 .gametile__more { color: var(--text-heading); }

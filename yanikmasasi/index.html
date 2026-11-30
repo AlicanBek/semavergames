@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yanık Masası | Semaver Games</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#17301f">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/ui-kit/tokens.css">
+  <link rel="stylesheet" href="/ui-kit/components.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/lobby.css">
+  <link rel="stylesheet" href="/assets/gamelobby.css">
+</head>
+<body class="gamelobby">
+  <header class="gamebar">
+    <div class="wrap">
+      <a class="sg-btn sg-btn--ghost sg-btn--sm" href="/ustlobi/">Oyunlar</a>
+      <div class="sg-topbar">
+        <div class="sg-topbar__id">
+          <span class="sg-avatar" aria-hidden="true">M</span>
+          <div class="sg-topbar__meta">
+            <div class="sg-topbar__name">Misafir8071</div>
+            <div class="sg-topbar__level">Seviye 1 <span class="sg-level" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Seviye ilerlemesi"><span style="width:35%"></span></span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="gamebar__tabs" aria-label="Ana menü">
+        <button class="gamebar__tab" type="button"><img src="/assets/yanik/ikon-shop.png" alt="">Mağaza</button>
+        <button class="gamebar__tab" type="button" aria-current="page"><img src="/assets/yanik/ikon-home.png" alt="">Lobi</button>
+        <button class="gamebar__tab" type="button"><img src="/assets/yanik/ikon-friends.png" alt="">Arkadaşlar</button>
+      </nav>
+      <div class="gamebar__pills">
+        <span class="sg-pill"><span class="sg-coin"></span>1.500<button class="sg-pill__add" type="button" aria-label="Çip al">+</button></span>
+        <span class="sg-pill"><span class="sg-ticket"></span>0<button class="sg-pill__add" type="button" aria-label="Bilet al">+</button></span>
+        <button class="sg-btn sg-btn--ghost sg-btn--sm" type="button">Ayarlar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="gamelobby__cols">
+        <aside class="gamelobby__side" aria-label="Ödüller ve yardım">
+          <section class="sg-panel">
+            <h2 class="sg-panel__title">Ödüller</h2>
+            <button class="shortcut" type="button"><img src="/assets/yanik/ikon-wheel.png" alt=""><span class="shortcut__text"><span class="sg-row__name">Hediye çarkı</span><br><span class="sg-row__hint">Günde bir ücretsiz çevirme</span></span><span class="sg-badge sg-badge--dot" role="img" aria-label="Yeni"></span></button>
+            <button class="shortcut" type="button"><img src="/assets/yanik/ikon-scratch.png" alt=""><span class="shortcut__text"><span class="sg-row__name">Kazı kazan</span><br><span class="sg-row__hint">Günde bir ücretsiz kart</span></span><span class="sg-badge sg-badge--dot" role="img" aria-label="Yeni"></span></button>
+            <button class="shortcut" type="button"><img src="/assets/yanik/ikon-daily.png" alt=""><span class="shortcut__text"><span class="sg-row__name">Günlük ödül</span><br><span class="sg-row__hint">Her gün gir, ödülün büyüsün</span></span></button>
+            <button class="shortcut" type="button"><img src="/assets/yanik/ikon-gift.png" alt=""><span class="shortcut__text"><span class="sg-row__name">Hediye</span><br><span class="sg-row__hint">Bekleyen hediyen var</span></span><span class="sg-badge">1</span></button>
+          </section>
+          <section class="sg-panel">
+            <h2 class="sg-panel__title">Yardım</h2>
+            <button class="shortcut" type="button"><img src="/assets/yanik/ikon-help.png" alt=""><span class="shortcut__text"><span class="sg-row__name">Öğretici ve kurallar</span><br><span class="sg-row__hint">Yanık'ı adım adım öğren</span></span></button>
+          </section>
+        </aside>
+
+        <div class="gamelobby__stage">
+          <img class="gamelobby__logo" src="/assets/yanik/logo.png" alt="Yanık Masası" width="420" height="554">
+          <div class="shelf" role="group" aria-label="Oyun türü">
+            <button class="shelf__item" type="button" aria-pressed="false"><img src="/assets/yanik/yanik.png" alt="">Klasik Yanık</button>
+            <button class="shelf__item" type="button" aria-pressed="true"><img src="/assets/yanik/hizli.png" alt="">Hızlı Yanık</button>
+            <button class="shelf__item shelf__item--locked" type="button" aria-pressed="false"><img src="/assets/yanik/yanik.png" alt="">Katlamalı<span class="caption">5. seviyede açılır</span></button>
+          </div>
+          <button class="sg-play" type="button">
+            <span class="sg-play__label">Hemen Oyna</span>
+            <span class="sg-play__meta">128 oyuncu çevrimiçi</span>
+          </button>
+          <div class="gamelobby__own">
+            <button class="sg-btn sg-btn--secondary" type="button">Masa Kur</button>
+            <button class="sg-btn sg-btn--secondary" type="button">Kodla Katıl</button>
+          </div>
+        </div>
+
+        <aside class="gamelobby__side" aria-label="Seviye ve arkadaşlar">
+          <section class="sg-panel">
+            <h2 class="sg-panel__title">Yanık Seviyen</h2>
+            <div class="sg-row">
+              <div class="sg-row__text"><div class="sg-row__name">Seviye 1</div><div class="sg-row__hint">2. seviyede 500 çip ödül</div></div>
+              <button class="sg-btn sg-btn--secondary sg-btn--sm" type="button">Seviye Yolu</button>
+            </div>
+          </section>
+          <section class="sg-panel">
+            <h2 class="sg-panel__title">Arkadaşlar</h2>
+            <div class="sg-row friendrow"><span class="sg-avatar" aria-hidden="true">A</span><div class="sg-row__text"><div class="sg-row__name">Ahmet</div><div class="sg-row__hint">Masada, Klasik Yanık</div></div><button class="sg-btn sg-btn--alt sg-btn--sm" type="button">Davet Et</button></div>
+            <div class="sg-row friendrow"><span class="sg-avatar" aria-hidden="true">E</span><div class="sg-row__text"><div class="sg-row__name">Elif</div><div class="sg-row__hint">Çevrimiçi</div></div><button class="sg-btn sg-btn--alt sg-btn--sm" type="button">Davet Et</button></div>
+          </section>
+          <section class="sg-panel">
+            <h2 class="sg-panel__title">Hesap</h2>
+            <p class="lobby__hint caption">Misafir olarak oynuyorsun. İlerlemeni kaydetmek için giriş yap</p>
+            <button class="sg-btn sg-btn--secondary sg-btn--block" type="button" style="margin-top:var(--space-3)">Giriş Yap</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Semaver Games</span>
+      <span><a href="/ustlobi/">Oyunlar</a></span>
+    </div>
+  </footer>
+
+  <script src="/ui-kit/components.js"></script>
+</body>
+</html>
