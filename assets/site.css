@@ -151,6 +151,7 @@ footer a { color: var(--text-on-dark-muted); }
 .home .lobby { padding-block: var(--space-4) var(--space-6); }
 .home .lobbybar .sg-btn--sm { min-height: 36px; }
 .home .lobby__head p { max-width: 70ch; }
+.home .lobby__head { margin: var(--space-4) 0 var(--space-6); }
 .gametile__more--empty { visibility: hidden; }
 /* the other ways in stay in the top bar at every width; the e-mail fields join them on a desktop */
 .home .loginbar { display: flex; }
