@@ -2,8 +2,8 @@ The shared menu and shell UI for every Semaver Games title: lobby, shop, setting
 
 ## Brand
 
-- Semaver Games is the platform; each game is its own title under it. The platform logo is the tea glass on a striped saucer above the "SEMAVER GAMES" wordmark (Logos assets). Each game has its own logo on the shared red plaque (Game Logos assets).
-- Inside a game, the game's logo leads: lobby header, loading screen, share images. The Semaver Games mark appears small, on the splash screen and in settings or the footer.
+- Semaver Games is the platform; each game is its own title under it. The platform logo is the running flame character holding a glass of tea, beside the name (Logos assets). Each game has its own illustrated logo (Game Logos assets), and that one file is used everywhere the game appears.
+- Inside a game, the game's logo leads: lobby header, loading screen, share images. The Semaver Games logo appears small, on the splash screen and in settings or the footer.
 - On the platform's own surfaces (semavergames.com, the store publisher page, the game picker) the Semaver Games logo leads and game logos are the items being chosen.
 - Use the logo files as they are. Never retype a wordmark or redraw an emblem.
 
@@ -72,7 +72,7 @@ One family, Montserrat, in four weights (600, 700, 800, 900), loaded from Google
 
 - The bottom nav uses 24px line icons, 2px stroke, round caps, in the label's color.
 - The suit glyphs in `GameCard` and the plain card backs in `ShopItem` are placeholders. Each game supplies its own illustrations for those slots.
-- The logo is the tea glass mark above the "SEMAVER GAMES" wordmark, in the Logos assets (`logo-stacked-on-dark.svg`, `logo-stacked-on-light.svg`). Use the mark on its own (`mark-on-dark.svg`, `mark-on-light.svg`) where the name is already present, and the small versions under 64px. Never retype the wordmark; use the files.
+- The logo is the running flame character beside the name, in the Logos assets (`semaver-games.png`). Use the character on its own (`semaver-character.png`) where the name is already present or the ground is light. Never retype the name as a logo or redraw the character; use the files.
 - No emoji in the UI.
 
 ## Intentional changes from the first Yanık build

@@ -1,22 +1,15 @@
-The logo is the mark with the wordmark under it: "SEMAVER" in Montserrat 900 and "GAMES" in Montserrat 700, widely spaced, between two gold rules. The lettering is outlined, so the files need no font.
-
-The Semaver Games mark is a tea glass on a red and white striped saucer, with a spade on the glass and steam rising from inside it.
+The Semaver Games logo is a running flame character holding a glass of tea, next to the name "semaver games" in lowercase. Use the files as they are.
 
 | File | Use it for |
 |---|---|
-| `logo-stacked-on-dark.svg` | The main logo: the mark above the wordmark. On `bg-table` and other dark grounds. Use it wherever the brand is introduced: splash screen, store listing, top of the landing page. |
-| `logo-stacked-on-light.svg` | The same logo for `surface-panel`, white and other light grounds. |
-| `mark-on-dark.svg` | The main mark. On `bg-table`, `bg-table-deep`, `surface-night` and other dark grounds. |
-| `mark-on-light.svg` | On `surface-panel`, white and other light grounds. Same drawing with darker outlines and steam. |
-| `mark-small-on-dark.svg`, `mark-small-on-light.svg` | Simplified flat version, for anything under 64px. No steam, no highlights. |
-| `app-icon.svg` | 1024px square on felt, for app stores and home screens. The store applies its own corner mask. |
-| `favicon.svg` | Browser tab icon: the small mark on a rounded felt square. |
+| `semaver-games.png` | The logo. On `bg-table` and other dark grounds: site header, splash and loading screens, share images. The name is cream and gold, so it does not work on light grounds. |
+| `semaver-character.png` | The character alone. Where the name is already present or there is no room for it, and on light grounds. |
+| `app-icon-512.png`, `app-icon-180.png` | The character on a rounded felt square: home screen and app icons. |
+| `favicon-48.png`, `favicon-32.png` | Browser tab icons. |
 
 Rules:
-- Use the stacked logo at 120px wide or more; below that the word "GAMES" gets too small, so use the mark alone.
-- Use the full mark at 64px tall or more; below that use the small version.
-- Keep clear space around it equal to the width of the saucer's rim stripe band on every side.
-- Don't recolor it, stretch it, add a shadow or outline, or place it on photos or busy patterns.
-- Don't crop the steam or the saucer.
-- Don't retype the wordmark in another font, weight or spacing, or rearrange the mark and the words.
-- All files are multi-color; none is a single-ink mark, so none can be tinted with CSS.
+- Never redraw, retype, recolor, crop or stretch the logo or the character. Do not add a shadow, outline or background shape.
+- The logo is a 1008 by 356 pixel image. Show it up to that width; larger than that it blurs. Minimum width 140px, below which use the character alone.
+- Keep clear space around it of about the height of the letter "s" in the name.
+- There is no version of the full logo for light grounds yet. On cream or white use the character alone and set the name in text if it is needed.
+- Icons are made from the character centered on the felt. Do not build an icon from anything else.

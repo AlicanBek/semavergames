@@ -13,8 +13,8 @@ Dem is the Semaver Games UI kit: brand, tokens and menu components shared by eve
 | `components/<Name>/preview.html` | A small live example of one component. |
 | `components/<Name>/README.md` | What the component is for, what you provide, do and don't. |
 | `assets/Logos/README.md`, `assets/Game Logos/README.md` | Logo and game logo rules. |
-| `brand/build.py` | Generates every logo SVG into `brand/logo/`. |
-| `brand/wordmark-paths.json` | The outlined lettering used in the logos (made with `brand/outline.html`). |
+| `brand/logo/` | The logo files: the Semaver Games logo, its character, the icons and each game's logo, as illustrated PNG files. |
+| `brand/build.py` | Generates only the flat flaming card emblems and the logo preview sheet. |
 | `build.py` | Builds `../ui-kit/` from all of the above. |
 
 ## Changing the kit
@@ -36,5 +36,5 @@ A GitHub check fails the pull request if `ui-kit/` does not match what the build
 
 ## Not automated
 
-- `apple-touch-icon.png` and `assets/og.png` at the site root are PNG renders of `brand/logo/app-icon.svg` and `brand/og-source.svg`. Re-render them by hand when the logo changes.
+- `favicon-32.png`, `favicon-48.png` and `apple-touch-icon.png` at the site root are copies of the icon files in `brand/logo/`, and `assets/og.png` is the logo centered on the felt at 1200 by 630. Update them by hand when the logo changes.
 - The private design system page is a mirror of this folder and is refreshed on request.

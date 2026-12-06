@@ -6,12 +6,13 @@
   <title>Semaver Games | Arkadaşlarınla Online Kart ve Masa Oyunları</title>
   <meta name="description" content="Semaver Games'te kart ve masa oyunlarını telefondan, tabletten ya da bilgisayardan oyna. İndirme veya üyelik şartı olmadan masanı kur, arkadaşlarını davet et. İlk oyunumuz Yanık Masası yayında.">
   <link rel="canonical" href="https://semavergames.com/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#17301f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Semaver Games">
-  <meta property="og:title" content="Semaver Games: çay demlendi, masa kuruldu">
+  <meta property="og:title" content="Semaver Games: arkadaşlarınla online kart ve masa oyunları">
   <meta property="og:description" content="İndirme veya üyelik şartı olmadan masanı kur, arkadaşlarını davet et ve oynamaya başla! İlk oyunumuz Yanık Masası yayında.">
   <meta property="og:url" content="https://semavergames.com/">
   <meta property="og:image" content="https://semavergames.com/assets/og.png">
@@ -19,10 +20,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="/ui-kit/tokens.css">
   <link rel="stylesheet" href="/ui-kit/components.css">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/lobby.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,60 +105,68 @@
   <link rel="stylesheet" href="/assets/loading.css">
   <noscript><style>.loading { display: none; }</style></noscript>
 </head>
-<body>
+<body class="home">
   <div class="loading" role="status" aria-label="Yükleniyor">
     <img src="/assets/loading.gif" alt="" width="512" height="512">
     <p>Masalar hazırlanıyor</p>
   </div>
   <script src="/assets/loading.js"></script>
-  <header class="top">
+  <header class="lobbybar">
     <div class="wrap">
       <a class="brand" href="/" aria-current="page"><img src="/assets/semaver-games.png" alt="Semaver Games" width="1008" height="356"></a>
-      <nav aria-label="Ana menü">
-        <a href="/yanik/">Yanık</a>
-        <a href="#sss">Sorular</a>
-        <a class="sg-btn sg-btn--secondary sg-btn--sm" href="/ustlobi/">Lobi</a>
-      </nav>
+      <form class="loginbar" aria-label="Giriş">
+        <div class="loginbar__fields">
+          <label class="sr-only" for="bar-email">E-posta</label>
+          <input class="field field--sm" id="bar-email" type="email" placeholder="E-posta" autocomplete="email">
+          <label class="sr-only" for="bar-pass">Şifre</label>
+          <input class="field field--sm" id="bar-pass" type="password" placeholder="Şifre" autocomplete="current-password">
+          <button class="sg-btn sg-btn--sm" type="submit">Giriş Yap</button>
+        </div>
+        <span class="loginbar__or caption">ya da</span>
+        <div class="loginbar__providers">
+          <button class="provider provider--icon" type="button" aria-label="Google ile giriş yap"><span class="provider__mark provider__mark--google" aria-hidden="true"></span></button>
+          <button class="provider provider--icon" type="button" aria-label="Apple ile giriş yap"><span class="provider__mark provider__mark--apple" aria-hidden="true"></span></button>
+          <button class="provider provider--icon" type="button" aria-label="Facebook ile giriş yap"><span class="provider__mark provider__mark--facebook" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <button class="sg-btn sg-btn--sm loginbar__open" type="button" data-open-login>Giriş Yap</button>
     </div>
   </header>
 
   <main>
-    <div class="hero">
+    <div class="lobby">
       <div class="wrap">
-        <img class="hero__logo" src="/assets/semaver-games.png" alt="Semaver Games" width="1008" height="356">
-        <h1>Çay demlendi, masa kuruldu.</h1>
-        <p class="lead">Kart ve masa oyunlarını arkadaşlarınla telefondan, tabletten ya da bilgisayardan oyna. İndirme veya üyelik şartı olmadan masanı kur, arkadaşlarını davet et ve oynamaya başla!</p>
-        <div class="cta">
-          <a class="sg-btn sg-btn--hex" href="https://oyun.yanikmasasi.com/" target="_blank" rel="noopener">Yanık Oyna</a>
-          <a class="sg-btn sg-btn--secondary" href="/yanik/">Nasıl Oynanır?</a>
+        <div class="lobby__head">
+          <h1 class="title">Oyunlar</h1>
+          <p class="body">Masanı seç, arkadaşlarını davet et ve oynamaya başla!</p>
         </div>
-        <p class="note">Üye olmadan, ücretsiz oynamaya hemen başla!</p>
+
+        <div class="lobby__cols">
+          <div class="lobby__games">
+            <article class="gametile">
+              <img class="gametile__logo" src="/assets/yanik/logo.png" alt="Yanık Masası" width="420" height="554">
+              <p class="gametile__sub body">Kartlarını seri ve per yaparak bitir, yanmadan masada kal</p>
+              <a class="sg-btn sg-btn--hex" href="https://oyun.yanikmasasi.com/" target="_blank" rel="noopener">Oyna</a>
+              <a class="gametile__more caption" href="/yanik/">Kurallar ve detaylar</a>
+            </article>
+
+            <article class="gametile">
+              <h2 class="gametile__name title">Amerikano</h2>
+              <p class="gametile__sub body">Her elde istenen dizilimi tamamla, en az cezayla bitir</p>
+              <a class="sg-btn sg-btn--hex" href="https://oyun.yanikmasasi.com/" target="_blank" rel="noopener">Oyna</a>
+              <span class="gametile__more gametile__more--empty caption" aria-hidden="true">Kurallar ve detaylar</span>
+            </article>
+          </div>
+
+          <aside class="lobby__side" aria-label="Arkadaşlar">
+            <section class="sg-panel">
+              <h2 class="sg-panel__title">Arkadaşlar</h2>
+              <p class="lobby__hint caption">Giriş yapınca arkadaşlarını burada görürsün</p>
+            </section>
+          </aside>
+        </div>
       </div>
     </div>
-
-    <section aria-labelledby="oyunlar">
-      <div class="wrap">
-        <p class="kicker">Oyunlar</p>
-        <h2 id="oyunlar">İlk masamız: Yanık</h2>
-        <p class="sub">Türkiye'nin en sevilen kâğıt oyunlarından biri. Bilmiyorsan oyun içindeki yönlendirmelerle kısa sürede öğrenirsin.</p>
-        <div class="panel game">
-          <a href="/yanik/"><img class="game__logo" src="/assets/game-yanik-masasi.svg" alt="Yanık Masası" width="320" height="112"></a>
-          <div class="game__body">
-            <h3>Yanık Masası</h3>
-            <p>Elindeki kartları seri ve per yaparak bitir. 100 ceza puanına ulaşmadan masada kalan son oyuncu ol ve kazan!</p>
-            <ul class="facts">
-              <li>2 ila 4 oyuncu</li>
-              <li>106 kart</li>
-              <li>4 oyun modu</li>
-            </ul>
-            <div class="cta">
-              <a class="sg-btn" href="https://oyun.yanikmasasi.com/" target="_blank" rel="noopener">Hemen Oyna</a>
-              <a class="sg-btn sg-btn--secondary" href="/yanik/">Kurallar ve Detaylar</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section aria-labelledby="neden">
       <div class="wrap">
@@ -177,7 +187,7 @@
         <p class="kicker">Nasıl başlarım?</p>
         <h2 id="nasil">Üç adımda masadasın</h2>
         <ol class="steps">
-          <li><h3>Oyunu aç</h3><p>"Yanık Oyna"ya tıkla ve üye olmadan oyuna gir.</p></li>
+          <li><h3>Oyunu aç</h3><p>Yanık Masası'nda "Oyna"ya tıkla ve üye olmadan oyuna gir.</p></li>
           <li><h3>Masanı seç</h3><p>"Hemen Oyna" ile boş bir masaya otur ya da "Masa Kur" ile kendi masanı aç.</p></li>
           <li><h3>Arkadaşlarını çağır</h3><p>Masa kodunu arkadaşlarına gönder ve aynı masada buluşun!</p></li>
         </ol>
@@ -213,14 +223,6 @@
         </div>
       </div>
     </section>
-
-    <section class="band" aria-labelledby="kapanis">
-      <div class="wrap">
-        <h2 id="kapanis">Masa hazır, bir sen eksiksin</h2>
-        <p>Çayını al, masaya otur ve oyuna başla!</p>
-        <a class="sg-btn sg-btn--hex" href="https://oyun.yanikmasasi.com/" target="_blank" rel="noopener">Yanık Oyna</a>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -230,14 +232,56 @@
     </div>
   </footer>
 
+  <div class="sg-scrim loginscrim" id="login" hidden>
+    <div class="sg-modal loginmodal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="sg-modal__close" type="button" aria-label="Kapat" data-close-login>×</button>
+      <h2 class="sg-modal__title" id="login-title">Masaya hoş geldin</h2>
+      <div class="sg-rule" aria-hidden="true"><span></span></div>
+      <div class="loginmodal__cols">
+        <div class="loginmodal__col">
+          <h3 class="heading">Tek tıkla devam et</h3>
+          <p class="caption loginmodal__hint">İlerlemen, seviyen ve arkadaşların her cihazda seninle gelir</p>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--google" aria-hidden="true"></span>Google ile devam et</button>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--apple" aria-hidden="true"></span>Apple ile devam et</button>
+          <button class="provider" type="button"><span class="provider__mark provider__mark--facebook" aria-hidden="true"></span>Facebook ile devam et</button>
+        </div>
+        <form class="loginmodal__col">
+          <h3 class="heading">E-posta ile giriş</h3>
+          <label class="sr-only" for="m-email">E-posta</label>
+          <input class="field" id="m-email" type="email" placeholder="E-posta" autocomplete="email">
+          <label class="sr-only" for="m-pass">Şifre</label>
+          <input class="field" id="m-pass" type="password" placeholder="Şifre" autocomplete="current-password">
+          <button class="sg-btn sg-btn--block" type="submit">Giriş Yap</button>
+          <p class="caption loginmodal__links"><a href="#" data-inert>Şifremi unuttum</a><a href="#" data-inert>Hesap oluştur</a></p>
+        </form>
+      </div>
+      <div class="loginmodal__guest">
+        <button class="sg-btn sg-btn--secondary" type="button" data-close-login>Misafir Olarak Oyna</button>
+        <p class="caption loginmodal__hint">Üye olmadan başla, ilerlemeni sonra kaydet</p>
+      </div>
+      <p class="caption loginmodal__legal">Devam ederek <a href="#" data-inert>Kullanım Koşulları</a> ve <a href="#" data-inert>Gizlilik Politikası</a>'nı kabul edersin</p>
+    </div>
+  </div>
+
   <script src="/ui-kit/components.js"></script>
   <script>
-    document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var w = window.open(a.href, '_blank', 'noopener');
-        if (w) e.preventDefault();
+    (function () {
+      // The sign-in window opens only when the visitor asks for it.
+      var scrim = document.getElementById('login');
+      function open() { scrim.hidden = false; document.body.classList.add('is-locked'); if (window.Semaver && Semaver.init) Semaver.init(); scrim.querySelector('.sg-modal__close').focus(); }
+      function close() { scrim.hidden = true; document.body.classList.remove('is-locked'); }
+      document.querySelectorAll('[data-open-login]').forEach(function (b) { b.addEventListener('click', open); });
+      document.querySelectorAll('[data-close-login]').forEach(function (b) { b.addEventListener('click', close); });
+      scrim.addEventListener('click', function (e) { if (e.target === scrim) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !scrim.hidden) close(); });
+      // Not connected yet: signing in does nothing.
+      document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+      document.querySelectorAll('[data-inert]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+      // Links that leave the site open in a new tab, with a scripted fallback.
+      document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+        a.addEventListener('click', function (e) { var w = window.open(a.href, '_blank', 'noopener'); if (w) e.preventDefault(); });
       });
-    });
+    })();
   </script>
 </body>
 </html>

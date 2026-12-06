@@ -40,7 +40,7 @@ Everything in this folder is generated from `ui-kit-src/` by `python3 ui-kit-src
 On the web, load `tokens.css`, `components.css` and `components.js`, and set `lang="tr"` on the page. In the React Native app, read values from `tokens.json` and treat `components.css` as the visual spec.
 """)
 for f in sorted(os.listdir(BRAND)):
-    if f.endswith('.svg'):
+    if f.endswith(('.svg', '.png')):
         shutil.copy(os.path.join(BRAND, f), os.path.join(OUT, 'logos', f))
 
 css = ['/* Dem, the Semaver Games UI kit. Generated from ui-kit-src/tokens.json, do not edit by hand. */', ':root {']
@@ -97,22 +97,20 @@ def first_sentence(text):
 
 # ---------- sections ----------
 LOGOS = [
-    ('logo-stacked-on-dark.svg', 'Logo, on dark', 'felt', 260),
-    ('logo-stacked-on-light.svg', 'Logo, on light', 'cream', 260),
-    ('mark-on-dark.svg', 'Mark, on dark', 'felt', 170),
-    ('mark-on-light.svg', 'Mark, on light', 'cream', 170),
-    ('mark-small-on-dark.svg', 'Small mark, on dark', 'felt', 72),
-    ('mark-small-on-light.svg', 'Small mark, on light', 'cream', 72),
-    ('app-icon.svg', 'App icon', 'plain', 120),
-    ('favicon.svg', 'Favicon', 'plain', 48),
+    ('semaver-games.png', 'Logo', 'felt', 300),
+    ('semaver-character.png', 'Character, on dark', 'felt', 150),
+    ('semaver-character.png', 'Character, on light', 'cream', 150),
+    ('app-icon-512.png', 'App icon', 'plain', 120),
+    ('favicon-48.png', 'Favicon, 48px', 'plain', 48),
+    ('favicon-32.png', 'Favicon, 32px', 'plain', 32),
 ]
-GAME_LOGOS = [('game-yanik-masasi.svg', 'Yanık Masası', 'felt', 300), ('game-yanik-masasi.svg', 'Yanık Masası, on light', 'cream', 300),
-              ('emblem-yanik-card-left.svg', 'Yanık emblem, left', 'felt', 110), ('emblem-yanik-card-right.svg', 'Yanık emblem, right', 'felt', 110)]
+GAME_LOGOS = [('game-yanik-masasi.png', 'Yanık Masası', 'felt', 190), ('game-yanik-masasi.png', 'Yanık Masası, on light', 'cream', 190),
+              ('emblem-yanik-card-left.svg', 'Yanık flaming card, left', 'felt', 110), ('emblem-yanik-card-right.svg', 'Yanık flaming card, right', 'felt', 110)]
 
 def tiles(items):
     out = []
     for f, label, ground, w in items:
-        cls = ' class="appicon"' if f == 'app-icon.svg' else ''
+        cls = ''
         out.append(f'<figure class="tile tile--{ground}"><div class="tile__art"><img src="logos/{f}" width="{w}" alt="{html.escape(label)}"{cls}></div>'
                    f'<figcaption>{html.escape(label)}<a href="logos/{f}" target="_blank" rel="noopener">{f}</a></figcaption></figure>')
     return '<div class="tiles">' + ''.join(out) + '</div>'
@@ -182,7 +180,7 @@ page = f'''<!doctype html>
 <title>Dem UI Kit | Semaver Games</title>
 <meta name="description" content="Brand, tokens and menu components shared by every Semaver Games title.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="logos/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
@@ -200,7 +198,7 @@ page = f'''<!doctype html>
   .nav a.link:hover {{ color: #e9c97a; }}
   main {{ max-width: 1040px; margin: 0 auto; padding: 28px 16px 80px; }}
   .hero {{ display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 20px 0 8px; }}
-  .hero img {{ width: 200px; height: auto; }}
+  .hero img {{ width: min(320px, 80vw); height: auto; }}
   .hero h1 {{ margin: 0 0 6px; color: #fff6de; font-size: clamp(24px, 4.5vw, 30px); line-height: 1.2; font-weight: 700; }}
   .hero p {{ margin: 0; max-width: 56ch; }}
   section {{ padding-top: 40px; }}
@@ -252,7 +250,7 @@ page = f'''<!doctype html>
 </head>
 <body>
 <nav class="nav" aria-label="Sections"><div class="nav__in">
-  <a class="nav__brand" href="#top"><img src="logos/mark-small-on-dark.svg" alt="">Dem</a>
+  <a class="nav__brand" href="#top"><img src="logos/favicon-48.png" alt="">Dem</a>
   <a class="link" href="#brand">Brand</a>
   <a class="link" href="#colors">Colors</a>
   <a class="link" href="#type">Type</a>
@@ -262,13 +260,13 @@ page = f'''<!doctype html>
 </div></nav>
 <main id="top">
 <div class="hero">
-  <img src="logos/logo-stacked-on-dark.svg" alt="Semaver Games">
+  <img src="logos/semaver-games.png" alt="Semaver Games">
   <div><h1>Dem UI Kit</h1><p>Brand, tokens and menu components shared by every Semaver Games title. Gameplay UI is not covered; each game owns its table.</p></div>
 </div>
 
 <section id="brand">
 <h2>Brand</h2>
-<p>The platform logo, then each game's own logo. Click a file name to open the SVG.</p>
+<p>The platform logo, then each game's own logo. Click a file name to open the file.</p>
 <h3>Semaver Games</h3>
 {tiles(LOGOS)}
 <details class="comp" style="margin-top:12px"><summary>Logo rules</summary><div class="prose">{md(logos_readme)}</div></details>
