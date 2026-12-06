@@ -8,6 +8,7 @@ Before any interface work here, read `.claude/skills/dem-ui-skill/SKILL.md` and 
 - Start visual changes in `ui-kit-src/tokens.json`. Use tokens by name; do not hard-code colors, sizes or corner values.
 - Read `ui-kit-src/GUIDELINES.md` and the component's own `README.md` before using or changing a component.
 - After changing the kit, rebuild, check `ui-kit/index.html` at phone width, and commit source and generated files together.
+- After changing any stylesheet or script used by a page (`assets/`, the kit), run `python3 ui-kit-src/build.py`. It also refreshes the `?v=` version tags on the pages' links (`stamp.py`), which make browsers fetch the new file. Never edit a `?v=` tag by hand.
 - Open a pull request. Do not push to `main` directly.
 - The kit, the skill file and this file are all open to improvement by the team. Change them the same way: edit, rebuild if the kit changed, pull request.
 - The repository is public. No secrets, personal names or private notes.

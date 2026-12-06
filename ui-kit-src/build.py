@@ -331,3 +331,6 @@ page = f'''<!doctype html>
 '''
 open(os.path.join(OUT, 'index.html'), 'w').write(page)
 print('built ui-kit/:', ', '.join(sorted(os.listdir(OUT))))
+
+# version tags on every page's stylesheet and script links (the kit page included)
+subprocess.run([sys.executable, os.path.join(HERE, '..', 'stamp.py')], check=True)

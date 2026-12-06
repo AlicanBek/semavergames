@@ -1,11 +1,11 @@
-name: UI kit is up to date
+name: Kit and version tags are up to date
 
 on:
   pull_request:
-    paths: ['ui-kit-src/**', 'ui-kit/**']
+    paths: ['ui-kit-src/**', 'ui-kit/**', 'assets/**', '**.html', 'stamp.py']
   push:
     branches: [main]
-    paths: ['ui-kit-src/**', 'ui-kit/**']
+    paths: ['ui-kit-src/**', 'ui-kit/**', 'assets/**', '**.html', 'stamp.py']
 
 permissions:
   contents: read
@@ -20,9 +20,9 @@ jobs:
           python-version: '3.12'
       - name: Rebuild the kit from source
         run: python3 ui-kit-src/build.py
-      - name: Fail if ui-kit/ does not match the source
+      - name: Fail if generated files or version tags are out of date
         run: |
-          if ! git diff --exit-code -- ui-kit; then
-            echo "::error::ui-kit/ is out of date. Run 'python3 ui-kit-src/build.py' and commit the result."
+          if ! git diff --exit-code; then
+            echo "::error::Generated files or version tags are out of date. Run 'python3 ui-kit-src/build.py' and commit the result."
             exit 1
           fi
