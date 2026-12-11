@@ -34,7 +34,7 @@ The look is a card table: `bg-table` felt, `surface-panel` cream panels, `trim-g
 
 ## Type
 
-One family, Montserrat, in four weights (600, 700, 800, 900), loaded from Google Fonts. The heaviest weight, 900, is kept for large text only: the play banner, big numbers and the logos. Titles are 800 and button labels are 700, because 900 closes up and gets hard to read at small sizes.
+Two families, loaded from Google Fonts: Baloo 2 (`display` family, weights 700 and 800) for every style but one, and Montserrat (`sans` family, 600) for `caption`. Baloo 2's rounded, chunky letters carry the names, buttons, numbers and sentences; Montserrat keeps the small helper text crisp. Titles, the play banner and numbers are 800 (Baloo 2's heaviest), button labels and sentences 700. The logos keep their own lettering.
 
 - `display`, `title`, `heading` and `label` are uppercase with a little letter spacing. Use them for names of things and for buttons.
 - `body` and `caption` are sentence case. Anything the player reads as a sentence goes here.
@@ -52,6 +52,7 @@ One family, Montserrat, in four weights (600, 700, 800, 900), loaded from Google
 
 - Corners: `radius-md` on buttons and tiles, `radius-lg` on panels and modals, `radius-xl` on lobby cards, `radius-pill` on pills, switches and badges, `radius-sm` on tabs and chips. No other corner sizes.
 - Every filled button has one finish: a three-stop vertical gradient (`primary-`, `confirm-` or `secondary-` with `-top`, `-mid`, `-bottom`), a 2px `trim-gold` border, and a 4px lip in the matching `-lip` color. It moves down 2px when pressed. No gloss, no inner lines.
+- An app that draws pictures may give the play banner, gold buttons and choice pills a drawn face instead (`assets/Drawn faces`): the same color and meaning, stretched only in its middle, with the label as live text on top. Everything else keeps the gradient finish.
 - The faceted button (`sg-btn--hex`) and the play banner are that same finish with pointed ends. The shape alone marks entering a game from the lobby, and it is not used anywhere else.
 - Panels resting on the felt use `shadow-card`; anything floating above it uses `shadow-panel`.
 - The diamond rule (`sg-rule`) sits under a panel or modal title, once per surface.
@@ -80,7 +81,7 @@ One family, Montserrat, in four weights (600, 700, 800, 900), loaded from Google
 - `Switch` replaces the Açık / Kapalı buttons in settings.
 - Green and red buttons now have one meaning each, as in the table above.
 - Seven corner sizes became five.
-- Playfair Display and Oswald are dropped; only Montserrat is loaded.
+- Playfair Display and Oswald are dropped. Since 2026-12, Baloo 2 sets everything but captions, which stay in Montserrat.
 - The grey-brown secondary button is replaced by a gold one. Grey-brown now only means off, unselected or locked.
 - Titles went from weight 900 to 800, and button and tab labels from 900 to 700, for readability.
 - The bottom nav went from six items to five so labels fit on a phone.

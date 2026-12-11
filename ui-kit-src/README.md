@@ -13,6 +13,7 @@ Dem is the Semaver Games UI kit: brand, tokens and menu components shared by eve
 | `components/<Name>/preview.html` | A small live example of one component. |
 | `components/<Name>/README.md` | What the component is for, what you provide, do and don't. |
 | `assets/Logos/README.md`, `assets/Game Logos/README.md` | Logo and game logo rules. |
+| `assets/Drawn faces/` | Drawn button and pill faces for apps, with their slice sizes and rules. |
 | `brand/logo/` | The logo files: the Semaver Games logo, its character, the icons and each game's logo, as illustrated PNG files. |
 | `brand/build.py` | Generates only the flat flaming card emblems and the logo preview sheet. |
 | `build.py` | Builds `../ui-kit/` from all of the above. |

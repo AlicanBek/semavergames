@@ -48,11 +48,16 @@ for fam in ('color', 'spacing', 'radius', 'shadow'):
     css.append(f'  /* {fam} */')
     for t in tokens[fam]['tokens']:
         css.append(f"  --{t['name']}: {t['value']};")
-css += ['  /* type */', f"  --font-sans: {tokens['type']['families']['sans']};", '}']
+css += ['  /* type */'] + [f"  --font-{name}: {stack};" for name, stack in tokens['type']['families'].items()] + ['}']
+
+def family(group, style):
+    """A style's family: its own, else its group's."""
+    return style.get('family', group['family'])
+
 for g in tokens['type']['groups']:
     for s in g['styles']:
         ls = f" letter-spacing: {s['letterSpacing']};" if 'letterSpacing' in s else ''
-        css.append(f".{s['name']} {{ font-family: var(--font-sans); font-size: {s['fontSize']}; line-height: {s['lineHeight']}; font-weight: {s['fontWeight']};{ls} }}")
+        css.append(f".{s['name']} {{ font-family: var(--font-{family(g, s)}); font-size: {s['fontSize']}; line-height: {s['lineHeight']}; font-weight: {s['fontWeight']};{ls} }}")
 open(os.path.join(OUT, 'tokens.css'), 'w').write('\n'.join(css) + '\n')
 
 # ---------- tiny markdown to HTML (paragraphs, lists, tables, headings, inline code) ----------
@@ -134,8 +139,9 @@ def type_rows():
         for s in g['styles']:
             upper = 'text-transform:uppercase;' if s['name'] in ('display', 'title', 'heading', 'label') else ''
             ls = f"letter-spacing:{s['letterSpacing']};" if 'letterSpacing' in s else ''
-            rows.append(f'<div class="typerow"><div class="typerow__meta"><code>{s["name"]}</code><span>{s["fontSize"]} / {s["lineHeight"]} · {s["fontWeight"]}</span></div>'
-                        f'<div class="typerow__sample" lang="tr" style="font-size:{s["fontSize"]};line-height:{s["lineHeight"]};font-weight:{s["fontWeight"]};{ls}{upper}">{html.escape(s.get("sample", ""))}</div>'
+            fam = family(g, s)
+            rows.append(f'<div class="typerow"><div class="typerow__meta"><code>{s["name"]}</code><span>{fam} · {s["fontSize"]} / {s["lineHeight"]} · {s["fontWeight"]}</span></div>'
+                        f'<div class="typerow__sample" lang="tr" style="font-family:var(--font-{fam});font-size:{s["fontSize"]};line-height:{s["lineHeight"]};font-weight:{s["fontWeight"]};{ls}{upper}">{html.escape(s.get("sample", ""))}</div>'
                         f'<p>{html.escape(s.get("usage", ""))}</p></div>')
     return '\n'.join(rows)
 
@@ -181,7 +187,7 @@ page = f'''<!doctype html>
 <meta name="description" content="Brand, tokens and menu components shared by every Semaver Games title.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Montserrat:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -283,7 +289,7 @@ page = f'''<!doctype html>
 
 <section id="type">
 <h2>Type</h2>
-<p>One family, Montserrat. Weight 900 is for large text only.</p>
+<p>Baloo 2 for names, buttons, numbers and sentences; Montserrat for captions.</p>
 {type_rows()}
 </section>
 

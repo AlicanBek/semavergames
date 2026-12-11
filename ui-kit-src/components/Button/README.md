@@ -17,7 +17,9 @@ The faceted button, `sg-btn sg-btn--hex`, is that same finish with pointed ends.
 
 Sizes: `sg-btn--sm` (36px), default (44px), `sg-btn--lg` (56px). `sg-btn--block` fills its container.
 
-Labels are set in the `label` style: Montserrat 700, uppercase. Do not make them heavier.
+Labels are set in the `label` style: Baloo 2 700, uppercase. Do not make them heavier.
+
+In an app that draws pictures, a gold button may wear the drawn gold face (`assets/Drawn faces/btn_altin_dikdortgen.png`) instead of the gradient. Its label is then `text-on-secondary` with a `secondary-sheen` edge under it.
 
 You provide: the label, in Turkish, as a verb or verb phrase of one to three words. Write it in normal case; CSS uppercases it, and the page must carry `lang="tr"` so `i` becomes `İ`.
 

@@ -13,19 +13,19 @@
   --action-confirm-deep: #1b3f2a;
   --action-neutral: #6b5d4e;
   --action-neutral-deep: #3d342b;
-  --primary-top: #c8322a;
-  --primary-mid: #8e1b14;
-  --primary-bottom: #5e0d09;
-  --primary-lip: #450906;
+  --primary-top: #de3a30;
+  --primary-mid: #bf231c;
+  --primary-bottom: #981812;
+  --primary-lip: #5f0d0a;
   --confirm-top: #3f8a5c;
   --confirm-mid: #2a6140;
   --confirm-bottom: #1b3f2a;
   --confirm-lip: #12301f;
-  --secondary-top: #f6dc98;
-  --secondary-mid: #d9b25a;
-  --secondary-bottom: #b98f3c;
-  --secondary-lip: #7d5f22;
-  --text-on-secondary: #3a2a1c;
+  --secondary-top: #ffe574;
+  --secondary-mid: #fbc531;
+  --secondary-bottom: #e6a313;
+  --secondary-lip: #9a640b;
+  --text-on-secondary: #4a2c12;
   --alt-top: #6fa3c4;
   --alt-mid: #3f7499;
   --alt-bottom: #27506e;
@@ -39,9 +39,12 @@
   --locked-bottom: #6b5d4c;
   --locked-lip: #4e4337;
   --play-glow: rgba(255, 200, 96, 0.25);
+  --surface-track: rgba(20, 10, 6, 0.55);
+  --secondary-sheen: rgba(255, 240, 170, 0.9);
+  --choice-glow: rgba(255, 214, 110, 0.7);
   --trim-gold: #d9b25a;
   --trim-gold-deep: #c9a24e;
-  --trim-gold-light: #e9c97a;
+  --trim-gold-light: #ffd96b;
   --coin: #ffb627;
   --status-online: #4ade80;
   --text-on-dark: #fff6de;
@@ -67,12 +70,13 @@
   --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 3px 0 rgba(0, 0, 0, 0.25);
   /* type */
+  --font-display: "Baloo 2", Montserrat, "Helvetica Neue", Arial, sans-serif;
   --font-sans: Montserrat, "Helvetica Neue", Arial, sans-serif;
 }
-.display { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 900; letter-spacing: 0.01em; }
-.title { font-family: var(--font-sans); font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: 0.02em; }
-.heading { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 800; letter-spacing: 0.03em; }
-.label { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0.05em; }
-.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 700; }
+.display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: 0.01em; }
+.title { font-family: var(--font-display); font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: 0.02em; }
+.heading { font-family: var(--font-display); font-size: 17px; line-height: 22px; font-weight: 800; letter-spacing: 0.03em; }
+.label { font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 700; letter-spacing: 0.05em; }
+.body { font-family: var(--font-display); font-size: 15px; line-height: 22px; font-weight: 700; }
 .caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
-.numeric { font-family: var(--font-sans); font-size: 18px; line-height: 22px; font-weight: 900; }
+.numeric { font-family: var(--font-display); font-size: 18px; line-height: 22px; font-weight: 800; }
