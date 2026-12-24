@@ -6,7 +6,8 @@
 import hashlib, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PAGES = ['index.html', 'yanik/index.html', 'yanikmasasi/index.html', 'ui-kit/index.html']
+PAGES = ['index.html', 'yanik/index.html', 'yanikmasasi/index.html', 'ui-kit/index.html',
+         'gizlilik/index.html', 'kullanim-kosullari/index.html']
 LINK = re.compile(r'(?P<attr>href|src)="(?P<url>(?!https?:|//)[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 
 def stamp(page):
